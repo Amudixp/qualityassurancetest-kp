@@ -41,7 +41,6 @@ describe('Deposit', () => {
   it('Deposit dengan input sangat besar (overflow)', () => {
     cy.get('[ng-model="amount"]').type('999999999999999')
     cy.get('form[name="myForm"] button[type="submit"]').click()
-    // Website menerima deposit besar — cek bahwa form ada
     cy.get('form[name="myForm"]').should('exist')
   })
 
@@ -53,7 +52,6 @@ describe('Deposit', () => {
 
   // TC-DEP-007
   it('Deposit dengan input XSS', () => {
-    // Input type="number" tidak menerima tag HTML, jadi langsung verify
     cy.get('[ng-model="amount"]').type('<script>alert("xss")</script>', { force: true })
     cy.get('form[name="myForm"] button[type="submit"]').click()
     cy.contains('Deposit Successful').should('not.exist')

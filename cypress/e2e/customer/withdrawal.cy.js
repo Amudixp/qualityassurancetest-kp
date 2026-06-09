@@ -5,12 +5,10 @@ describe('Withdrawal', () => {
     cy.contains('Customer Login').click()
     cy.get('[ng-model="custId"]').select('Harry Potter')
     cy.contains('Login').click()
-    // Deposit dulu agar ada saldo
     cy.contains('Deposit').click()
     cy.get('[ng-model="amount"]').type('1000')
     cy.get('form[name="myForm"] button[type="submit"]').click()
     cy.contains('Deposit Successful').should('be.visible')
-    // Pindah ke tab Withdrawl dan tunggu form siap
     cy.contains('Withdrawl').click()
     cy.get('[ng-model="amount"]').should('be.visible')
     cy.wait(300)
@@ -61,9 +59,7 @@ describe('Withdrawal', () => {
 
   // TC-WDR-007
   it('Withdrawal tepat senilai saldo (boundary value)', () => {
-    // Dapatkan balance saat ini dan withdraw sebanyak itu
     cy.get('.center').invoke('text').then((text) => {
-      // Format: "Account Number : XXXX , Balance : YYYY , Currency : ZZZ"
       const balanceMatch = text.match(/Balance\s*:\s*(\d+)/)
       if (balanceMatch) {
         const currentBalance = balanceMatch[1]

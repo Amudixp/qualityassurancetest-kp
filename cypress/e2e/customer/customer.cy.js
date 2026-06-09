@@ -15,9 +15,8 @@ describe('Customer', () => {
     cy.contains('Currency').should('be.visible')
   })
 
-  // TC-CST-002 — pakai Hermoine yang punya beberapa akun
+  // TC-CST-002
   it('Switch antar nomor akun', () => {
-    // Login sebagai Hermoine (spelling in app: "Hermoine", bukan "Hermione")
     cy.visit('/login')
     cy.contains('Customer Login').click()
     cy.get('[ng-model="custId"]').should('be.visible')
