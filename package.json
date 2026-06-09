@@ -1,0 +1,20 @@
+{
+  "name": "banking-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run",
+    "test:login": "npx cypress run --spec \"cypress/e2e/login/*\"",
+    "test:customer": "npx cypress run --spec \"cypress/e2e/customer/*\"",
+    "test:manager": "npx cypress run --spec \"cypress/e2e/bankmanager/*\"",
+    "test:open": "npx cypress open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^15.16.0"
+  }
+}
